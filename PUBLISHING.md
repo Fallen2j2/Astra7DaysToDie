@@ -6,7 +6,7 @@
 
 ## Что уже готово
 
-- Репозиторий: `C:\Users\Fallen_J2\Desktop\астра\Astra7DaysToDie` (ветка `main`, 5 коммитов).
+- Репозиторий: `C:\Users\Fallen_J2\Desktop\астра\Astra7DaysToDie` (ветка `main`).
 - Тег `v0.1.0` на последнем коммите.
 - Remote: `https://github.com/Fallen2j2/Astra7DaysToDie.git`.
 - Версия `0.1.0` совпадает в трёх местах (`Astra7DaysToDie.csproj`, `astra-gi.toml`,
