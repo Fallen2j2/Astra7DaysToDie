@@ -3,12 +3,12 @@ schema = 1
 # The contract: docs/GAME-INTEGRATION-MANIFEST.md in https://github.com/mihailinl/astra-bepinex
 
 [integration]                      # metadata: shown to the player, never acted on
-id = "fallen-j2.7daystodie"
+id = "fallen2j2.7daystodie"
 name = "Astra for 7 Days to Die"
 version = "0.1.0"                  # = <Version> in Astra7DaysToDie.csproj and version in astra-item.toml
-authors = ["Fallen-J2"]
+authors = ["Fallen2j2"]
 license = "MIT"                    # = LICENSE
-repo = "https://github.com/Fallen-J2/Astra7DaysToDie"
+repo = "https://github.com/Fallen2j2/Astra7DaysToDie"
 # [integration.mods] (play together with the player's own BepInEx, docs/GAME-INTEGRATION-
 # MANIFEST.md §7) is NOT here yet: this template is pinned to a runner release whose zip has no
 # chain/ (tools/pin-template.sh only moves the pin forward once v<version> is published), and the

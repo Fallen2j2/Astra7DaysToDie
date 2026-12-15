@@ -11,7 +11,7 @@ Only you see her. Single-player and co-op games without anti-cheat only.
 Paste this repository's address into Astra's **Games** tab:
 
 ```
-https://github.com/Fallen-J2/Astra7DaysToDie
+https://github.com/Fallen2j2/Astra7DaysToDie
 ```
 
 Astra fetches the latest release's `astra-gi.zip`, installs it into a profile of its own and starts

@@ -13,7 +13,7 @@
     <RootNamespace>Astra7DaysToDie</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <BepInExPluginGuid>fallen-j2.7daystodie</BepInExPluginGuid>
+    <BepInExPluginGuid>fallen2j2.7daystodie</BepInExPluginGuid>
     <BepInExPluginName>Astra for 7 Days to Die</BepInExPluginName>
     <!-- This integration's version: keep it equal to [integration].version in astra-gi.toml and
          version in astra-item.toml (the release workflow checks all three against the tag). -->

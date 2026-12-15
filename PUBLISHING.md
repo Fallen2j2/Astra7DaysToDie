@@ -8,7 +8,7 @@
 
 - Репозиторий: `C:\Users\Fallen_J2\Desktop\астра\Astra7DaysToDie` (ветка `main`, 3 коммита).
 - Тег `v0.1.0` на последнем коммите.
-- Remote: `https://github.com/Fallen-J2/Astra7DaysToDie.git`.
+- Remote: `https://github.com/Fallen2j2/Astra7DaysToDie.git`.
 - Версия `0.1.0` совпадает в трёх местах (`Astra7DaysToDie.csproj`, `astra-gi.toml`,
   `astra-item.toml`) — workflow это проверяет.
 - Сборка и упаковка проверены: 0 предупреждений, 0 ошибок; `astra-gi.zip` содержит 48 файлов,
@@ -16,7 +16,7 @@
 
 ## Шаг 1. Создай пустой репозиторий на GitHub
 
-`github.com/new` → имя **Astra7DaysToDie** → владелец **Fallen-J2** → **без** README, .gitignore и
+`github.com/new` → имя **Astra7DaysToDie** → владелец **Fallen2j2** → **без** README, .gitignore и
 лицензии (они уже есть в проекте) → Create.
 
 ## Шаг 2. Отправь коммиты и тег
@@ -51,7 +51,7 @@ Push тега `v*` запускает `.github/workflows/release.yml`. Он:
 Теперь в Астре: вкладка **Игры** → 7 Days to Die → вставь адрес репозитория:
 
 ```
-https://github.com/Fallen-J2/Astra7DaysToDie
+https://github.com/Fallen2j2/Astra7DaysToDie
 ```
 
 Астра возьмёт `astra-gi.zip` из последнего релиза и поставит его штатно. Замок по анти-читу здесь

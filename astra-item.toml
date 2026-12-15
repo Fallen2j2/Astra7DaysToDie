@@ -1,6 +1,6 @@
 # The Astra marketplace manifest for this integration (PROPOSED schema: the marketplace's kinds land
 # after the current registry wave; until then this file documents what the item is).
-id = "fallen-j2.7daystodie"
+id = "fallen2j2.7daystodie"
 kind = "game-integration"
 version = "0.1.0"
 name = "Astra for 7 Days to Die"

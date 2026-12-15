@@ -19,7 +19,7 @@ leave her, or walks up when you call.
 Paste this repository's address into Astra's **Games** tab:
 
 ```
-https://github.com/Fallen-J2/Astra7DaysToDie
+https://github.com/Fallen2j2/Astra7DaysToDie
 ```
 
 Astra fetches the latest release's `astra-gi.zip`, installs it into a profile of its own and
@@ -42,6 +42,6 @@ starts 7 Days to Die with it when you press Play.
 ## Verify it yourself
 
 ```bash
-gh attestation verify astra-gi.zip --repo Fallen-J2/Astra7DaysToDie \
-  --signer-workflow Fallen-J2/Astra7DaysToDie/.github/workflows/release.yml
+gh attestation verify astra-gi.zip --repo Fallen2j2/Astra7DaysToDie \
+  --signer-workflow Fallen2j2/Astra7DaysToDie/.github/workflows/release.yml
 ```
