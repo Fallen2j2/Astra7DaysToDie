@@ -1,0 +1,9 @@
+# Keep the bytes of everything Astra reads or hashes as written, on every platform.
+# Astra Link schemas, the skill and the context are read and hashed byte-for-byte; a CRLF
+# checkout on Windows would otherwise change them. Source files and the manifest are plain text.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+*.dll binary
+*.nupkg binary
