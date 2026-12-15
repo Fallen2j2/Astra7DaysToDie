@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "where",
+    "her_work",
+    "players"
+  ],
+  "properties": {
+    "where": {
+      "type": "string",
+      "enum": [
+        "world",
+        "menu"
+      ],
+      "description": "The player is in a game, or in the main menu or a loading screen"
+    },
+    "her_work": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "staying",
+        "walking_to_you"
+      ],
+      "description": "What you are doing: following the player, waiting where you stand, or walking up to the player"
+    },
+    "players": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "description": "How many players are in the world, you included"
+    },
+    "day": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000,
+      "description": "A world: its day, counted since the world was started"
+    },
+    "hour": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23,
+      "description": "A world: the hour of the day"
+    },
+    "night": {
+      "type": "boolean",
+      "description": "A world: the sun is down"
+    },
+    "blood_moon": {
+      "type": "boolean",
+      "description": "A world: the blood moon's horde is coming or is here"
+    },
+    "health_pct": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "A world: the player's health"
+    },
+    "stamina_pct": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "A world: the player's stamina"
+    },
+    "water_pct": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "A world: the player's water"
+    },
+    "biome": {
+      "type": "string",
+      "enum": [
+        "pine_forest",
+        "burnt_forest",
+        "desert",
+        "snow",
+        "wasteland",
+        "underwater",
+        "unknown"
+      ],
+      "description": "A world: the biome the player stands in"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+# Type              Member                Kind      ExpectedType
+# The local player and the world they are in (Plugin.cs, Game.Player).
+GameManager         -                     type      -
+GameManager         Instance              static    object
+GameManager         World                 instance  object
+World               -                     type      -
+World               m_LocalPlayerEntity   instance  object
+EntityPlayerLocal   -                     type      -
+EntityPlayerLocal   finalCamera           instance  Camera
+EntityPlayerLocal   onGround              instance  Boolean
+EntityPlayerLocal   isInWater             instance  Boolean
+EntityPlayerLocal   isHeadUnderwater      instance  Boolean
+EntityPlayerLocal   isLadderAttached      instance  Boolean
+# Reached on Entity and its base EntityAlive (Member searches the base types).
+Entity              -                     type      -
+Entity              position              instance  Vector3
+Entity              rotation              instance  Vector3
+Entity              transform             instance  Transform
+Entity              height                instance  Single
+Entity              bDead                 instance  Boolean
+EntityAlive         bCrouching            instance  Boolean
+Entity              AttachedToEntity      instance  object
+# The sun (Plugin.cs, Game.Sun).
+SkyManager          -                     type      -
+SkyManager          sunIntensity          static    Single
+SkyManager          sunLight              static    Light
+# The game's solid layers (Plugin.cs, Game.GroundMask).
+Constants           -                     type      -
+Constants           cLayerDefault         static    Int32
+Constants           cLayerTerrain         static    Int32
+Constants           cLayerTerrainCollision static    Int32
+Constants           cLayerPhysics         static    Int32
+Constants           cLayerItems           static    Int32
+Constants           cLayerTrees           static    Int32
+Constants           cLayerGrass           static    Int32
+Constants           cLayerGlass           static    Int32
+Constants           cLayerWires           static    Int32
+Constants           cLayerLargeEntityBlocker static    Int32
+# Astra Link: the player's state, the day and the clock, the biome, the threats (Link.cs).
+EntityPlayerLocal   biomeStandingOn       instance  object
+EntityAlive         IsBloodMoon           instance  Boolean
+EntityAlive         Health                instance  Int32
+EntityAlive         Stamina               instance  Single
+EntityAlive         Water                 instance  Single
+EntityAlive         GetMaxHealth          method0   Int32
+EntityAlive         GetMaxStamina         method0   Int32
+EntityAlive         GetMaxWater           method0   Int32
+SkyManager          dayCount              static    Single
+SkyManager          bloodmoonDay          static    Int32
+SkyManager          TimeOfDay             method0   Single
+BiomeDefinition     -                     type      -
+BiomeDefinition     m_sBiomeName          instance  String
+World               EntityAlives          instance  object
+World               Players               instance  object

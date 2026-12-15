@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "found",
+    "count"
+  ],
+  "properties": {
+    "found": {
+      "type": "boolean"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "How many living zombies, animals and bandits are that close"
+    },
+    "nearest_m": {
+      "type": "number",
+      "minimum": 0,
+      "description": "How far the nearest one is"
+    },
+    "nearest_kind": {
+      "type": "string",
+      "enum": [
+        "zombie",
+        "animal",
+        "bandit",
+        "vulture",
+        "unknown"
+      ]
+    }
+  }
+}

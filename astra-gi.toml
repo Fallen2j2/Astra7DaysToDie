@@ -1,0 +1,127 @@
+schema = 1
+# What Astra installs from this repository's release (astra-gi.zip, laid out by tools/make-astra-gi.sh).
+# The contract: docs/GAME-INTEGRATION-MANIFEST.md in https://github.com/mihailinl/astra-bepinex
+
+[integration]                      # metadata: shown to the player, never acted on
+id = "fallen-j2.7daystodie"
+name = "Astra for 7 Days to Die"
+version = "0.1.0"                  # = <Version> in Astra7DaysToDie.csproj and version in astra-item.toml
+authors = ["Fallen-J2"]
+license = "MIT"                    # = LICENSE
+repo = "https://github.com/Fallen-J2/Astra7DaysToDie"
+# [integration.mods] (play together with the player's own BepInEx, docs/GAME-INTEGRATION-
+# MANIFEST.md §7) is NOT here yet: this template is pinned to a runner release whose zip has no
+# chain/ (tools/pin-template.sh only moves the pin forward once v<version> is published), and the
+# launcher refuses a [[files]] rule that matches nothing in the zip (astra-game-launcher
+# package.rs: "not in the zip"). It comes back together with the next pin to a runner release that
+# actually ships chain/ — tools/check-template.sh's launcher `inspect` step is what catches this
+# class of mistake before it reaches a release.
+
+# The one file the game loads this integration through: Doorstop's winhttp.dll, which the
+# [[game_files]] row below places beside the game's program. A game loads a DLL of that name by
+# itself, so the Workshop catalogue refuses a community release that places one without naming it
+# here (loader-undeclared). Name only what your own [[game_files]] place.
+[integration.loader]
+proxies = ["winhttp.dll"]
+
+# What this integration asks of Astra: the [[config_writes]] row below hands it the avatar bridge's
+# ${bridge_token}, which only the "presentation" capability allows (the Workshop catalogue refuses a
+# manifest that passes the token on without declaring it). Nested under [integration], so a launcher
+# that does not know the table reads past it.
+[integration.capabilities]
+companion = ["presentation"]
+
+[target]                           # which game
+steam_appid = 251570
+exe = "7DaysToDie.exe"             # relative to the game folder (the game's own program, not the EAC launcher)
+platforms = ["windows-x64", "linux-proton"]
+anti_cheat = "none"                # Astra refuses anything else
+
+# Into the PROFILE (Astra's own folder for this game; never the game folder).
+[[files]]
+from = "BepInEx/core/**"           # BepInEx's core (paths inside the zip; ** = everything below)
+to = "${profile}/BepInEx/core/"
+
+[[files]]
+from = "BepInEx/plugins/**"        # the foundation (Astra/) AND this integration (Astra7DaysToDie/)
+to = "${profile}/BepInEx/plugins/"
+
+# Beside the game's exe — the only files that touch the game folder. Each one is on the consent
+# sheet, pinned by its digest, backed up if it replaces a game file and restored on uninstall.
+[[game_files]]
+from = "winhttp.dll"               # Doorstop's proxy, as BepInEx ships it
+to = "${game}/winhttp.dll"
+sha256 = "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+
+[[game_files]]
+from = "doorstop_config.ini"       # ships with enabled = false: Steam's own Play stays vanilla
+to = "${game}/doorstop_config.ini"
+
+# Astra's AI in this game (AstraPlugins spec/games/link-v1.md): what she may read and what she is
+# told. Every tool is a look or a word — she cannot touch the game's world — so none is
+# danger = "game", and none needs a stop tool. Other players never see her, so shares_other_players
+# stays false. A TOML table is hashed exactly as written: no integers, no floats, no defaults.
+[integration.link]
+context = "astra/context.json"
+shares_other_players = false
+skill = "astra/SKILL.md"
+
+[[integration.link.tools]]
+name = "move"
+description = "Follow the player, wait where you stand, or walk up to the player"
+params = "astra/tools/move.json"
+result = "astra/tools/move.result.json"
+danger = "low"
+companion = true
+
+[[integration.link.tools]]
+name = "get_status"
+description = "The player's health, stamina and water, the day, the hour, the biome, night or blood moon"
+params = "astra/tools/get_status.json"
+result = "astra/tools/get_status.result.json"
+danger = "low"
+
+[[integration.link.tools]]
+name = "threats_nearby"
+description = "Living zombies, animals and bandits around the player: how many, the nearest, how far"
+params = "astra/tools/threats_nearby.json"
+result = "astra/tools/threats_nearby.result.json"
+danger = "low"
+
+[[integration.link.events]]
+name = "session_started"
+data = "astra/events/session_started.json"
+
+[[integration.link.events]]
+name = "session_ended"
+data = "astra/events/session_ended.json"
+
+[[integration.link.events]]
+name = "player_hurt"
+data = "astra/events/player_hurt.json"
+
+[[integration.link.events]]
+name = "player_fell"
+data = "astra/events/player_fell.json"
+
+[[integration.link.events]]
+name = "player_died"
+data = "astra/events/player_died.json"
+
+[[integration.link.events]]
+name = "player_revived"
+data = "astra/events/player_revived.json"
+
+[launch]
+# An argv ARRAY, never a shell string. Placeholders are filled per element (as Windows paths,
+# Z:\…, under Proton).
+args = ["--doorstop-enabled", "true",
+        "--doorstop-target-assembly", "${profile}/BepInEx/core/BepInEx.Preloader.dll"]
+# Wine DLL override for the game's Proton prefix (Linux), written into that prefix only.
+proton_dll_overrides = { winhttp = "native,builtin" }
+
+# INI keys set at every Play, inside the profile only.
+[[config_writes]]
+file = "${profile}/BepInEx/config/astra.unity-foundation.cfg"
+section = "Connection"
+set = { Port = "${bridge_port}", Token = "${bridge_token}" }

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "doing"
+  ],
+  "properties": {
+    "doing": {
+      "type": "string",
+      "enum": [
+        "follow",
+        "stay",
+        "come"
+      ]
+    },
+    "distance_m": {
+      "type": "number",
+      "minimum": 0,
+      "description": "How far you are from the player"
+    }
+  }
+}
